@@ -19,7 +19,7 @@ Replace spaces in realm names with hyphens or underscores (for example, `shatter
 
 ### Prerequisites
 
-- **Node.js** `>= 24.11.0` (see `.node-version`)
+- **Node.js** `>= 26.0.0` (see `.node-version`)
 - **pnpm** `10.x` (managed via `packageManager` / Corepack) or the `vp` ([Vite+](https://vite.plus)) CLI
 
 ### Setup
