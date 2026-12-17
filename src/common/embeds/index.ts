@@ -1,4 +1,4 @@
-import HelpEmbed from './help'
-import CharacterInfoEmbed from './characterInfo'
+import HelpEmbed from './help.ts';
+import CharacterInfoEmbed from './characterInfo.ts';
 
-export const Embeds = { HelpEmbed, CharacterInfoEmbed }
+export const Embeds = { HelpEmbed, CharacterInfoEmbed };

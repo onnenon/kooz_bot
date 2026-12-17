@@ -1,10 +1,8 @@
-import { ICharacter } from '../../common/types/character';
-import { CharacterDTO } from '../types';
+import type { ICharacter } from '../../common/types/character.ts';
+import type { CharacterDTO } from '../types.ts';
 
 export default class CharacterMapper {
-  public static mapDTOtoICharacter(
-  dto: Readonly<CharacterDTO>
-  ): ICharacter {
+  public static mapDTOtoICharacter(dto: Readonly<CharacterDTO>): ICharacter {
     return {
       name: dto.name,
       race: dto.race,

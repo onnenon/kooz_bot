@@ -1,29 +1,22 @@
-import CharacterRepo from '../../common/repos/character';
-import { ICharacter } from '../../common/types/character';
-import CharacterAPI from '../api/character';
-import CharacterMapper from '../mappers/character';
-import { Regions } from '../../common/types/wow';
-import { CharacterFields } from '../types';
+import type CharacterRepo from '../../common/repos/character.ts';
+import type { ICharacter } from '../../common/types/character.ts';
+import type { Region } from '../../common/types/wow.ts';
+import CharacterAPI from '../api/character.ts';
+import CharacterMapper from '../mappers/character.ts';
+import { CharacterFields } from '../types.ts';
 
 export default class RaiderIOCharacterRepo implements CharacterRepo {
-  async getCharacter(
-    name: string,
-    realm: string,
-  region: Regions
-  ): Promise<ICharacter | undefined> {
+  async getCharacter(name: string, realm: string, region: Region): Promise<ICharacter | undefined> {
     try {
       const charDTO = await CharacterAPI.getCharacter(name, realm, region, [
-  CharacterFields.gear,
-  CharacterFields.guild,
-  CharacterFields.mythic_plus_scores_by_season,
+        CharacterFields.gear,
+        CharacterFields.guild,
+        CharacterFields.mythic_plus_scores_by_season,
       ]);
-      console.log(charDTO);
 
-      if (charDTO) {
-        return CharacterMapper.mapDTOtoICharacter(charDTO);
-      }
+      return CharacterMapper.mapDTOtoICharacter(charDTO);
     } catch (err) {
-      console.log(err)
+      console.error('Failed to fetch character from Raider.io:', err);
       return undefined;
     }
   }

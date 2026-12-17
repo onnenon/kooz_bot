@@ -1,39 +1,62 @@
 # Kooz Bot
 
-A simple, but better architected discord bot for Raider.io
-
-## To add the bot to a Discord server
-
-1. Click this Discord app [link](https://discordapp.com/oauth2/authorize?client_id=447202191909060613&scope=bot)
-2. Choose the discord server where you would like to add the bot.
-3. Type a command in a text channel.
+A Discord bot for looking up World of Warcraft character profiles via the [Raider.io](https://raider.io) API.
 
 ## Bot Commands
 
-**Replace any spaces in realm names with an underscore** _(ie. shattered hand becomes shattered_hand)_
+Replace spaces in realm names with hyphens or underscores (for example, `shattered-hand` or `shattered_hand`). Region defaults to `us` (`us`, `eu`, `tw`, `kr`, `cn`).
 
-### All commands require a character name and realm name. If no region is given the Bot will default to US
+| Command                              | Description                          |
+| ------------------------------------ | ------------------------------------ |
+| `#info <character> <realm> [region]` | Basic character info from Raider.io. |
+| `#help`                              | Lists available commands.            |
 
-| Command                                   | Description                 |
-| ----------------------------------------- | --------------------------- |
-| `#info <character> <realm_name> <region>` | Basic info about character. |
-| `#help`                                   | Lists available commands.   |
-
-## Screenshots
-
-#### #info command
+### Screenshots
 
 ![info command](media/info_screen.png)
 
-## To set up your own version of the bot
+## Local Development
 
-- clone the project: `git clone https://github.com/onnenon/kooz_bot.git`
+### Prerequisites
 
-- get a bot token by following this [wiki](https://github.com/reactiflux/discord-irc/wiki/Creating-a-discord-bot-&-getting-a-token)
+- **Node.js** `>= 24.11.0` (see `.node-version`)
+- **pnpm** `10.x` (managed via `packageManager` / Corepack) or the `vp` ([Vite+](https://vite.plus)) CLI
 
-- ensure the bot token is present in your environment
+### Setup
 
-- add the bot to your discord server by going to your unique client ID link: `https://discordapp.com/oauth2/authorize?client_id=<your_client_id>&scope=bot`
+1. Clone the repository:
 
-_created by Stephen Onnen September 2020_
-_updated October 2020_
+   ```sh
+   git clone https://github.com/onnenon/Kooz_Bot.git
+   cd Kooz_Bot
+   ```
+
+2. Install dependencies:
+
+   ```sh
+   pnpm install
+   ```
+
+3. Create a `.env` file from `.env.example` and set `BOT_TOKEN`:
+
+   ```sh
+   cp .env.example .env
+   ```
+
+4. In the [Discord Developer Portal](https://discord.com/developers/applications), enable the **Message Content Intent** under **Bot → Privileged Gateway Intents** (required for `#` prefix commands), then invite the bot to your server using:
+
+   ```text
+   https://discord.com/oauth2/authorize?client_id=<your_client_id>&scope=bot&permissions=2048
+   ```
+
+### Scripts
+
+| Command      | Description                                                            |
+| ------------ | ---------------------------------------------------------------------- |
+| `pnpm dev`   | Run the bot directly from TypeScript source (loads `.env` if present). |
+| `pnpm build` | Bundle `src/index.ts` into `dist/` via `vp pack`.                      |
+| `pnpm start` | Run the compiled bundle (`dist/index.mjs`) with Node.                  |
+| `pnpm check` | Run formatting, linting, and type-checking (`vp check`).               |
+| `pnpm fmt`   | Format code with Oxfmt (`vp fmt`).                                     |
+| `pnpm lint`  | Lint code with Oxlint (`vp lint`).                                     |
+| `pnpm test`  | Run unit tests (`vp test run`).                                        |
