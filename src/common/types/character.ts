@@ -1,4 +1,4 @@
-import { WowTypes } from './wow';
+import type { Region } from './wow.ts';
 
 export interface ICharacter {
   name: string;
@@ -7,7 +7,7 @@ export interface ICharacter {
   activeSpec: string;
   gender: string;
   thumbnail: string;
-  region: WowTypes.Regions;
+  region: Region;
   realm: string;
   faction: string;
   profileUrl: string;

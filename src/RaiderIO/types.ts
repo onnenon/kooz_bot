@@ -1,5 +1,4 @@
-
-import { Regions } from '../common/types/wow';
+import type { Region } from '../common/types/wow.ts';
 
 export interface CharacterDTO {
   name: string;
@@ -12,30 +11,32 @@ export interface CharacterDTO {
   achievement_points: number;
   honorable_kills: number;
   thumbnail_url: string;
-  region: Regions;
+  region: Region;
   realm: string;
   profile_url: string;
   profile_banner: string;
   guild?: GuildDTO;
   gear?: GearDTO;
-  mythic_plus_scores_by_season?: any[];
+  mythic_plus_scores_by_season?: MythicPlusSeasonScoreDTO[];
 }
 
-export enum CharacterFields {
-  gear = 'gear',
-  guild = 'guild',
-  raid_progression = 'raid_progression',
-  mythic_plus_scores_by_season = 'mythic_plus_scores_by_season',
-  mythic_plus_ranks = 'mythic_plus_ranks',
-  mythic_plus_recent_runs = 'mythic_plus_recent_runs',
-  mythic_plus_best_runs = 'mythic_plus_best_runs',
-  mythic_plus_highest_level_runs = 'mythic_plus_highest_level_runs',
-  mythic_plus_weekly_highest_level_runs = 'mythic_plus_weekly_highest_level_runs',
-  mythic_plus_previous_weekly_highest_level_runs = 'mythic_plus_previous_weekly_highest_level_runs',
-  previous_mythic_plus_ranks = 'previous_mythic_plus_ranks',
-  raid_achievement_meta = 'raid_achievement_meta',
-  raid_achievement_curve = 'raid_achievement_curve',
-}
+export const CharacterFields = {
+  gear: 'gear',
+  guild: 'guild',
+  raid_progression: 'raid_progression',
+  mythic_plus_scores_by_season: 'mythic_plus_scores_by_season',
+  mythic_plus_ranks: 'mythic_plus_ranks',
+  mythic_plus_recent_runs: 'mythic_plus_recent_runs',
+  mythic_plus_best_runs: 'mythic_plus_best_runs',
+  mythic_plus_highest_level_runs: 'mythic_plus_highest_level_runs',
+  mythic_plus_weekly_highest_level_runs: 'mythic_plus_weekly_highest_level_runs',
+  mythic_plus_previous_weekly_highest_level_runs: 'mythic_plus_previous_weekly_highest_level_runs',
+  previous_mythic_plus_ranks: 'previous_mythic_plus_ranks',
+  raid_achievement_meta: 'raid_achievement_meta',
+  raid_achievement_curve: 'raid_achievement_curve',
+} as const;
+
+export type CharacterField = (typeof CharacterFields)[keyof typeof CharacterFields];
 
 export interface GuildDTO {
   name: string;
@@ -45,30 +46,15 @@ export interface GuildDTO {
 export interface GearDTO {
   item_level_equipped: number;
   item_level_total: number;
-  corruption: {
-    added: number;
-    resisted: number;
-    total: number;
-    cloakRank: number;
-    spells: [];
-  };
-  items: {
-    head: any;
-    neck: any;
-    shoulder: any;
-    back: any;
-    chest: any;
-    waist: any;
-    shirt: any;
-    wrist: any;
-    hands: any;
-    legs: any;
-    feet: any;
-    finger1: any;
-    finger2: any;
-    trinket1: any;
-    trinket2: any;
-    mainhand: any;
-    offhand: any;
+  items: Record<string, unknown>;
+}
+
+export interface MythicPlusSeasonScoreDTO {
+  season: string;
+  scores: {
+    all: number;
+    dps: number;
+    healer: number;
+    tank: number;
   };
 }

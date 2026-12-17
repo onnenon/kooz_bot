@@ -1,36 +1,30 @@
 {
   "name": "kooz_bot",
   "version": "1.0.0",
+  "private": true,
   "description": "Discord bot for Raider.io",
-  "main": "src/index.ts",
+  "license": "MIT",
+  "author": "Stephen Onnen",
   "type": "module",
   "scripts": {
-    "test": "vitest run",
-    "test:ui": "vitest --ui",
-    "serve": "bun src/index.ts",
-    "lint": "eslint 'src/**/*.ts' --fix"
+    "build": "vp pack",
+    "start": "node --env-file-if-exists=.env dist/index.mjs",
+    "dev": "node --env-file-if-exists=.env src/index.ts",
+    "check": "vp check",
+    "lint": "vp lint",
+    "fmt": "vp fmt",
+    "test": "vp test run"
   },
-  "author": "Stephen Onnen",
-  "license": "MIT",
   "dependencies": {
-    "axios": "^1.11.0",
-    "discord.js": "^14.22.1",
-    "dotenv": "^17.2.1",
-    "ts-node": "^10.9.2"
+    "discord.js": "^14.28.1"
   },
   "devDependencies": {
-    "@types/bun": "latest",
-    "@types/node": "^25.0.2",
-    "@typescript-eslint/eslint-plugin": "^8.41.0",
-    "@typescript-eslint/parser": "^8.41.0",
-    "@vitest/coverage-istanbul": "^4.0.6",
-    "@vitest/ui": "^4.0.3",
-    "eslint": "^9.34.0",
-    "typescript": "5.9.3",
-    "vitest": "^4.0.3"
+    "@types/node": "^24.19.5",
+    "typescript": "^7.0.2",
+    "vite-plus": "^1.11.0"
   },
   "engines": {
-    "node": ">=24.0.0"
+    "node": ">=24.11.0"
   },
-  "private": true
+  "packageManager": "pnpm@10.8.1"
 }

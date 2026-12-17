@@ -1,35 +1,36 @@
-lib-cov
-*.seed
-*.log
-*.csv
-*.dat
-*.out
-*.pid
-*.gz
-*.swp
+# Dependencies
+node_modules/
 
-pids
-logs
-results
-tmp
+# Build output
+dist/
+*.tsbuildinfo
 
-# Coverage reports
-coverage
-
-# API keys and secrets
+# Environment & secrets
 .env
+.env.*
+!.env.example
 
-# Dependency directory
-node_modules
+# Test & coverage
+coverage/
+
+# Vite / caches
+.vite/
+.cache/
+
+# Logs & temp
+*.log
+*.pid
+*.seed
+*.tgz
+logs/
+tmp/
 
 # Editors
-.vscode
-.idea
+.vscode/
+.idea/
 *.iml
+*.swp
 
 # OS metadata
 .DS_Store
 Thumbs.db
-
-# Ignore built ts files
-dist/**/*

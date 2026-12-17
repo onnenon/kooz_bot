@@ -1,12 +1,15 @@
-import BaseEmbed from './base'
-import { BotTypes } from '../../common/types/bot'
+import BaseEmbed from './base.ts';
+import { commandDescriptions } from '../types/bot.ts';
 
 export default class HelpEmbed extends BaseEmbed {
-  constructor () {
-    super('Doob Bot Help')
+  constructor() {
+    super('Kooz Bot Help');
 
-    BotTypes.commandDescriptions.forEach((command) => {
-      this.addField(command.command, command.description)
-    })
+    this.addFields(
+      commandDescriptions.map((cmd) => ({
+        name: cmd.command,
+        value: cmd.description,
+      })),
+    );
   }
 }

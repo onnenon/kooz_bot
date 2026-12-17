@@ -1,24 +1,33 @@
-import axios from 'axios';
-import { CharacterDTO, CharacterFields } from '../types';
-import { Regions } from '../../common/types/wow';
+import { Regions } from '../../common/types/wow.ts';
+import type { Region } from '../../common/types/wow.ts';
+import type { CharacterDTO, CharacterField } from '../types.ts';
 
 export default class CharacterAPI {
-  static baseURL = `https://raider.io/api/v1/characters/profile/`;
+  static readonly baseURL = 'https://raider.io/api/v1/characters/profile';
 
   static async getCharacter(
     name: string,
     realm: string,
-  region = Regions.US,
-  fields?: CharacterFields[]
+    region: Region = Regions.US,
+    fields?: readonly CharacterField[],
   ): Promise<CharacterDTO> {
-    let url = `${CharacterAPI.baseURL}?region=${region}&realm=${realm}&name=${name}`;
+    const params = new URLSearchParams({
+      region,
+      realm,
+      name,
+    });
 
-    if (fields) {
-      url = url + `&fields=${fields.join()}`;
+    if (fields && fields.length > 0) {
+      params.set('fields', fields.join(','));
     }
 
-    const response = await axios.get(url);
+    const url = `${CharacterAPI.baseURL}?${params.toString()}`;
+    const response = await fetch(url);
 
-    return response.data;
+    if (!response.ok) {
+      throw new Error(`Raider.io API request failed with status ${response.status}`);
+    }
+
+    return (await response.json()) as CharacterDTO;
   }
 }
