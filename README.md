@@ -51,6 +51,8 @@ Replace spaces in realm names with hyphens or underscores (for example, `shatter
 
 ### Scripts
 
+Common workflows are also wrapped in [`justfile`](justfile) via [just](https://just.systems) (`just` lists recipes: `install`, `check`, `lint`, `fmt`, `test`, `build`, `serve`).
+
 | Command      | Description                                                            |
 | ------------ | ---------------------------------------------------------------------- |
 | `pnpm dev`   | Run the bot directly from TypeScript source (loads `.env` if present). |

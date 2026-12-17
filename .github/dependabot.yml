@@ -1,18 +1,37 @@
 version: 2
 updates:
-  - package-ecosystem: 'github-actions'
-    directory: '/'
-    schedule:
-      interval: 'weekly'
-
   - package-ecosystem: 'npm'
     directory: '/'
+    target-branch: 'main'
     schedule:
-      interval: 'weekly'
+      interval: 'semiannually'
+    cooldown:
+      default-days: 7
     open-pull-requests-limit: 5
+    labels:
+      - 'dependencies'
     groups:
-      dev:
+      production-minor-and-patch:
+        dependency-type: 'production'
+        update-types:
+          - 'minor'
+          - 'patch'
+      dev-dependencies:
+        dependency-type: 'development'
         patterns:
-          - '@types/*'
-          - 'typescript'
-          - 'vite-plus'
+          - '*'
+
+  - package-ecosystem: 'github-actions'
+    directory: '/'
+    target-branch: 'main'
+    schedule:
+      interval: 'semiannually'
+    cooldown:
+      default-days: 7
+    open-pull-requests-limit: 5
+    labels:
+      - 'dependencies'
+    groups:
+      github-actions:
+        patterns:
+          - '*'
