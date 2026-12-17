@@ -19,8 +19,8 @@ Replace spaces in realm names with hyphens or underscores (for example, `shatter
 
 ### Prerequisites
 
-- **Node.js** `>= 26.0.0` (see `.node-version`)
-- **pnpm** `10.x` (managed via `packageManager` / Corepack) or the `vp` ([Vite+](https://vite.plus)) CLI
+- **[Vite+](https://vite.plus) (`vp`)**
+- **Node.js** `>= 26.0.0` (managed by `vp` via `.node-version`)
 
 ### Setup
 
@@ -34,7 +34,7 @@ Replace spaces in realm names with hyphens or underscores (for example, `shatter
 2. Install dependencies:
 
    ```sh
-   pnpm install
+   vp install
    ```
 
 3. Create a `.env` file from `.env.example` and set `BOT_TOKEN`:
@@ -49,16 +49,15 @@ Replace spaces in realm names with hyphens or underscores (for example, `shatter
    https://discord.com/oauth2/authorize?client_id=<your_client_id>&scope=bot&permissions=2048
    ```
 
-### Scripts
+### Commands
 
-Common workflows are also wrapped in [`justfile`](justfile) via [just](https://just.systems) (`just` lists recipes: `install`, `check`, `lint`, `fmt`, `test`, `build`, `serve`).
-
-| Command      | Description                                                            |
-| ------------ | ---------------------------------------------------------------------- |
-| `pnpm dev`   | Run the bot directly from TypeScript source (loads `.env` if present). |
-| `pnpm build` | Bundle `src/index.ts` into `dist/` via `vp pack`.                      |
-| `pnpm start` | Run the compiled bundle (`dist/index.mjs`) with Node.                  |
-| `pnpm check` | Run formatting, linting, and type-checking (`vp check`).               |
-| `pnpm fmt`   | Format code with Oxfmt (`vp fmt`).                                     |
-| `pnpm lint`  | Lint code with Oxlint (`vp lint`).                                     |
-| `pnpm test`  | Run unit tests (`vp test run`).                                        |
+| Command        | Description                                                            |
+| -------------- | ---------------------------------------------------------------------- |
+| `vp install`   | Install project dependencies.                                          |
+| `vp run dev`   | Run the bot directly from TypeScript source (loads `.env` if present). |
+| `vp pack`      | Bundle `src/index.ts` into `dist/`.                                    |
+| `vp run start` | Run the compiled bundle (`dist/index.mjs`) with Node.                  |
+| `vp check`     | Run formatting, linting, and type-checking.                            |
+| `vp fmt`       | Format code with Oxfmt.                                                |
+| `vp lint`      | Lint code with Oxlint.                                                 |
+| `vp test run`  | Run unit tests.                                                        |
